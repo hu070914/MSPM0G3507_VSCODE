@@ -1,35 +1,30 @@
 @echo off
 setlocal
-
 set "WORKSPACE=%~1"
-set "CMAKE=%~2"
-set "OPENOCD=%~3"
-set "OPENOCD_SCRIPTS=%~4"
+set "JLINK=%~2"
+if not defined JLINK if defined JLINK_ROOT set "JLINK=%JLINK_ROOT%\JLink.exe"
+if not defined JLINK set "JLINK=C:\Program Files\SEGGER\JLink_V958\JLink.exe"
+if not exist "%JLINK%" (echo JLink.exe not found: %JLINK% & exit /b 1)
+
 set "BUILD=%WORKSPACE%\build"
 set "ELF="
-set "ELF_COUNT=0"
-set "FLASH_CFG=%BUILD%\flash-openocd.cfg"
 
 for /f "delims=" %%F in ('dir /b /a-d "%BUILD%\*.elf" 2^>nul') do (
     set "ELF=%BUILD%\%%F"
-    set /a ELF_COUNT+=1
 )
+if not defined ELF (echo No elf in %BUILD% & exit /b 1)
 
-if "%ELF_COUNT%"=="0" (
-    echo No elf file found in %BUILD%
-    exit /b 1
-)
-
-if not "%ELF_COUNT%"=="1" (
-    echo Multiple elf files found in %BUILD%
-    exit /b 1
-)
-
+echo Flashing with J-Link: %ELF%
 (
-    echo program "%ELF:\=/%" verify
-    echo reset run
-    echo exit
-) > "%FLASH_CFG%"
+echo device MSPM0G3507
+echo si SWD
+echo speed 4000
+echo connect
+echo erase
+echo loadfile "%ELF%"
+echo r
+echo g
+echo q
+) > "%BUILD%\flash_cmd.jlink"
 
-"%OPENOCD%" -s "%OPENOCD_SCRIPTS%" -f "%WORKSPACE%\linker\CFG.cfg" -f "%FLASH_CFG%"
-exit /b %ERRORLEVEL%
+"%JLINK%" -commandfile "%BUILD%\flash_cmd.jlink"

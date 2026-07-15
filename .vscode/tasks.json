@@ -72,9 +72,8 @@
       "args": [
         "/d",
         "/c",
-        "${workspaceFolder}/.vscode/scripts/flash.cmd",
+        "${workspaceFolder}/.vscode/scripts/flash-openocd.cmd",
         "${workspaceFolder}",
-        "${env:CMAKE_ROOT}/bin/cmake.exe",
         "${env:OPENOCD_ROOT}/bin/openocd.exe",
         "${env:OPENOCD_SCRIPTS}"
       ],
@@ -82,7 +81,59 @@
       "dependsOrder": "sequence",
       "group": "test",
       "problemMatcher": [],
-      "detail": "先执行 Build，再烧录固件到 MSPM0G3507，完成后执行软件复位"
+      "detail": "先执行 Build，再通过 OpenOCD 烧录固件到 MSPM0G3507"
+    },
+    {
+      "label": "Flash ST-Link",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "${workspaceFolder}/.vscode/scripts/flash-stlink.cmd",
+        "${workspaceFolder}",
+        "${env:OPENOCD_ROOT}/bin/openocd.exe",
+        "${env:OPENOCD_SCRIPTS}"
+      ],
+      "dependsOn": "Build",
+      "dependsOrder": "sequence",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "先执行 Build，再通过 ST-Link 烧录固件到 MSPM0G3507"
+    },
+    {
+      "label": "Flash CMSIS-DAP",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "${workspaceFolder}/.vscode/scripts/flash-cmsisdap.cmd",
+        "${workspaceFolder}",
+        "${env:OPENOCD_ROOT}/bin/openocd.exe",
+        "${env:OPENOCD_SCRIPTS}"
+      ],
+      "dependsOn": "Build",
+      "dependsOrder": "sequence",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "先执行 Build，再通过 CMSIS-DAP 烧录固件到 MSPM0G3507"
+    },
+    {
+      "label": "Flash JLink",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "${workspaceFolder}/.vscode/scripts/flash.cmd",
+        "${workspaceFolder}"
+      ],
+      "dependsOn": "Build",
+      "dependsOrder": "sequence",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "先执行 Build，再通过 J-Link 烧录固件到 MSPM0G3507"
     }
   ]
 }
