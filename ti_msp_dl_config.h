@@ -94,6 +94,27 @@ extern "C" {
 bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
 
 
+/* Defines for PWM_0 */
+#define PWM_0_INST                                                         TIMG8
+#define PWM_0_INST_IRQHandler                                   TIMG8_IRQHandler
+#define PWM_0_INST_INT_IRQN                                     (TIMG8_INT_IRQn)
+#define PWM_0_INST_CLK_FREQ                                             40000000
+/* GPIO defines for channel 0 */
+#define GPIO_PWM_0_C0_PORT                                                 GPIOB
+#define GPIO_PWM_0_C0_PIN                                         DL_GPIO_PIN_10
+#define GPIO_PWM_0_C0_IOMUX                                      (IOMUX_PINCM27)
+#define GPIO_PWM_0_C0_IOMUX_FUNC                     IOMUX_PINCM27_PF_TIMG8_CCP0
+#define GPIO_PWM_0_C0_IDX                                    DL_TIMER_CC_0_INDEX
+/* GPIO defines for channel 1 */
+#define GPIO_PWM_0_C1_PORT                                                 GPIOA
+#define GPIO_PWM_0_C1_PIN                                         DL_GPIO_PIN_30
+#define GPIO_PWM_0_C1_IOMUX                                       (IOMUX_PINCM5)
+#define GPIO_PWM_0_C1_IOMUX_FUNC                      IOMUX_PINCM5_PF_TIMG8_CCP1
+#define GPIO_PWM_0_C1_IDX                                    DL_TIMER_CC_1_INDEX
+
+
+
+
 
 
 /* clang-format on */
@@ -104,8 +125,11 @@ void SYSCFG_DL_GPIO_init(void);
 void SYSCFG_DL_SYSCTL_init(void);
 
 bool SYSCFG_DL_SYSCTL_SYSPLL_init(void);
+void SYSCFG_DL_PWM_0_init(void);
 
 
+bool SYSCFG_DL_saveConfiguration(void);
+bool SYSCFG_DL_restoreConfiguration(void);
 
 #ifdef __cplusplus
 }

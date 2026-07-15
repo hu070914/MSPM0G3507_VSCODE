@@ -11,6 +11,8 @@
  */
 const Board         = scripting.addModule("/ti/driverlib/Board");
 const MATHACL       = scripting.addModule("/ti/driverlib/MATHACL");
+const PWM           = scripting.addModule("/ti/driverlib/PWM", {}, false);
+const PWM1          = PWM.addInstance();
 const SYSCTL        = scripting.addModule("/ti/driverlib/SYSCTL");
 const ProjectConfig = scripting.addModule("/ti/project_config/ProjectConfig");
 
@@ -44,14 +46,22 @@ pinFunction6.enable    = true;
 pinFunction6.inputFreq = 32.768;
 
 
+PWM1.$name                      = "PWM_0";
+PWM1.timerCount                 = 40000;
+PWM1.peripheral.$assign         = "TIMG8";
+PWM1.peripheral.ccp0Pin.$assign = "PB10";
+PWM1.peripheral.ccp1Pin.$assign = "PA30";
+PWM1.PWM_CHANNEL_0.$name        = "ti_driverlib_pwm_PWMTimerCC0";
+PWM1.PWM_CHANNEL_0.dutyCycle    = 75;
+PWM1.PWM_CHANNEL_1.$name        = "ti_driverlib_pwm_PWMTimerCC1";
+PWM1.PWM_CHANNEL_1.dutyCycle    = 90;
+PWM1.ccp0PinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric0";
+PWM1.ccp1PinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric1";
+
 SYSCTL.powerSysInterrupts = ["FLASH_SEC"];
 SYSCTL.clockTreeEn        = true;
 
 ProjectConfig.genLibDrivers = true;
-ProjectConfig.genLinker     = false;
-ProjectConfig.genStartup    = false;
-ProjectConfig.genOpts       = false;
-ProjectConfig.genLibs       = false;
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
